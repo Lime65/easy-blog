@@ -17,8 +17,10 @@ type Config struct {
 	}
 }
 
+// AppConfig 全局配置
 var AppConfig *Config
 
+// InitConfig 初始化配置
 func InitConfig() {
 	viper.SetConfigName("config")
 	viper.SetConfigType("yml")

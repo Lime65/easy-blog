@@ -1,0 +1,23 @@
+{{ define "header" }}
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ .Title }} · 我的博客</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+    <a href="/">我的博客</a>
+    <a href="/about">关于</a>
+</header>
+<main>
+    {{ end }}
+
+    {{ define "footer" }}
+</main>
+<footer>© 2026</footer>
+</body>
+</html>
+{{ end }}

@@ -1,0 +1,22 @@
+{{ define "index" }}
+{{ template "header" . }}
+<h1>文章</h1>
+
+{{ range .Posts }}
+<article>
+  <h2><a href="/posts/{{ .ID }}">{{ .Title }}</a></h2>
+  {{ with .Summary }}<p>{{ . }}</p>{{ end }}
+  <small>{{ .CreatedAt.Format "2006-01-02" }}</small>
+</article>
+{{ else }}
+<p>还没有文章。跑一下 <code>go run . -seed</code> 塞点假数据。</p>
+{{ end }}
+
+<nav>
+  {{ if .HasPrev }}<a href="/?page={{ .PrevPage }}">← 上一页</a>{{ end }}
+  <span>第 {{ .Page }} 页</span>
+  {{ if .HasNext }}<a href="/?page={{ .NextPage }}">下一页 →</a>{{ end }}
+</nav>
+
+{{ template "footer" . }}
+{{ end }}

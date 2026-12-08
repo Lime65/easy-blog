@@ -1,0 +1,10 @@
+{{ define "post" }}
+{{ template "header" . }}
+<article>
+    <h1>{{ .Post.Title }}</h1>
+    <p><small>{{ .Post.CreatedAt.Format "2006-01-02" }}</small></p>
+    <div class="content">{{ .HTML }}</div>
+</article>
+<a href="/">← 返回首页</a>
+{{ template "footer" . }}
+{{ end }}
