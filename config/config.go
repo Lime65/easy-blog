@@ -1,6 +1,7 @@
 package config
 
 import (
+	"errors"
 	"log"
 
 	"github.com/spf13/viper"
@@ -14,6 +15,10 @@ type Config struct {
 
 	Database struct {
 		Dsn string
+	}
+
+	Session struct {
+		Secret string
 	}
 }
 
@@ -30,9 +35,22 @@ func InitConfig() {
 		log.Fatalf("read config file : %v", err)
 	}
 
+	viper.SetConfigName("config.local")
 	AppConfig = &Config{}
+	if err := viper.MergeInConfig(); err != nil {
+		var notfound viper.ConfigFileNotFoundError
+		if !errors.As(err, &notfound) {
+			log.Fatalf("merge config file : %v", err)
+		}
+	}
 
+	viper.BindEnv("session.secret", "BLOG_SESSION_SECRET")
+
+	AppConfig = &Config{}
 	if err := viper.Unmarshal(AppConfig); err != nil {
 		log.Fatalf("unmarshal config file : %v", err)
+	}
+	if AppConfig.Session.Secret == "" {
+		log.Fatal("session secret not set")
 	}
 }

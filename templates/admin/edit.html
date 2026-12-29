@@ -1,0 +1,40 @@
+{{ define "admin_edit" }}
+{{ template "header" . }}
+<h1>{{ if .IsEdit }}编辑文章{{ else }}新建文章{{ end }}</h1>
+
+{{ if .Error }}<p class="error">{{ .Error }}</p>{{ end }}
+
+<form method="post"
+      action="{{ if .IsEdit }}/admin/posts/{{ .Post.ID }}{{ else }}/admin/posts{{ end }}">
+
+    <p><label>标题<br>
+        <input name="title" value="{{ .Form.Title }}" required maxlength="200" size="60">
+    </label></p>
+
+    <p><label>slug（URL 用，唯一）<br>
+        <input name="slug" value="{{ .Form.Slug }}" required maxlength="200" size="60">
+    </label></p>
+
+    <p><label>摘要<br>
+        <input name="summary" value="{{ .Form.Summary }}" maxlength="500" size="60">
+    </label></p>
+
+    <p><label>标签（逗号分隔）<br>
+        <input name="tags" value="{{ .Form.Tags }}" maxlength="200" size="60">
+    </label></p>
+
+    <p><label>状态<br>
+        <select name="status">
+            <option value="draft"     {{ if eq .Form.Status "draft" }}selected{{ end }}>草稿</option>
+            <option value="published" {{ if eq .Form.Status "published" }}selected{{ end }}>发布</option>
+        </select>
+    </label></p>
+
+    <p><label>正文（Markdown）<br>
+        <textarea name="content" rows="20" cols="80">{{ .Form.Content }}</textarea>
+    </label></p>
+
+    <p><button type="submit">保存</button> <a href="/admin/posts">取消</a></p>
+</form>
+{{ template "footer" . }}
+{{ end }}

@@ -1,0 +1,21 @@
+{{ define "admin_login" }}
+{{ template "header" . }}
+
+<h1>登录</h1>
+
+{{ if .Error }}<p class="error">{{ .Error }}</p>{{ end }}
+
+<form method="post" action="/admin/login">
+    <p><label>用户名<br>
+        <input name="username" value="{{ .Username }}" required size="40">
+    </label></p>
+
+    <p><label>密码<br>
+        <input type="password" name="password" required size="40">
+    </label></p>
+
+    <p><button type="submit">登录</button></p>
+</form>
+
+{{ template "footer" . }}
+{{ end }}
