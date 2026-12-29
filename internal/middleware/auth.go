@@ -11,7 +11,7 @@ func AuthRequired() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		session := sessions.Default(c)
 
-		if session.Get("user_id") == nil {
+		if session.Get("uid") == nil {
 			c.Redirect(http.StatusFound, "admin/login")
 			c.Abort()
 		}

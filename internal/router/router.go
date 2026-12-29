@@ -3,6 +3,7 @@ package router
 import (
 	"blog/config"
 	"blog/internal/handler"
+	"blog/internal/middleware"
 	"net/http"
 
 	"github.com/gin-contrib/sessions"
@@ -35,9 +36,12 @@ func New() *gin.Engine {
 	r.GET("/", h.Index)
 	r.GET("/posts/:id", h.Show)
 	r.GET("/about", h.About)
+	r.GET("/admin/login", h.LoginForm)
+	r.POST("/admin/login", h.Login)
 
-	admin := r.Group("/admin")
+	admin := r.Group("/admin", middleware.AuthRequired())
 	{
+		admin.POST("/logout", h.Logout)
 		admin.GET("/posts", h.AdminList)
 		admin.GET("/posts/new", h.NewForm)
 		admin.POST("/posts", h.Create)

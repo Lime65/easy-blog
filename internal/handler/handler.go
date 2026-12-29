@@ -13,6 +13,20 @@ const PageSize = 5
 
 var md = goldmark.New()
 
+func (h *Handler) LoginForm(c *gin.Context) {
+	LoginFormHandler(c)
+}
+
+// 登录
+func (h *Handler) Login(c *gin.Context) {
+	LoginHandler(c)
+}
+
+// 登出
+func (h *Handler) Logout(c *gin.Context) {
+	LogoutHandler(c)
+}
+
 // 主页
 func (h *Handler) Index(c *gin.Context) {
 	IndexHandler(c)

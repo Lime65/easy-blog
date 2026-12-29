@@ -15,12 +15,16 @@ type loginForm struct {
 	Password string `form:"password" binding:"required"`
 }
 
-func (h *Handler) LoginFrom(c *gin.Context) {
+func LoginFormHandler(c *gin.Context) {
+	c.HTML(http.StatusOK, "admin_login", gin.H{"Title": "登录"})
+}
+
+func LoginHandler(c *gin.Context) {
 	var form loginForm
 	if err := c.ShouldBind(&form); err != nil {
 		c.HTML(http.StatusUnauthorized, "admin_login", gin.H{
-			"title": "登录",
-			"error": "请输入用户名和密码",
+			"Title": "登录",
+			"Error": "请输入用户名和密码",
 		})
 	}
 
@@ -29,9 +33,9 @@ func (h *Handler) LoginFrom(c *gin.Context) {
 	if err != nil ||
 		bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(form.Password)) != nil {
 		c.HTML(http.StatusUnauthorized, "admin_login", gin.H{
-			"title":    "登录",
-			"error":    "用户名或密码错误",
-			"username": form.Username,
+			"Title":    "登录",
+			"Error":    "用户名或密码错误",
+			"Username": form.Username,
 		})
 		return
 	}
@@ -46,7 +50,7 @@ func (h *Handler) LoginFrom(c *gin.Context) {
 	c.Redirect(http.StatusFound, "/admin/posts")
 }
 
-func (h *Handler) Logout(c *gin.Context) {
+func LogoutHandler(c *gin.Context) {
 	sess := sessions.Default(c)
 	sess.Clear()
 	_ = sess.Save()
